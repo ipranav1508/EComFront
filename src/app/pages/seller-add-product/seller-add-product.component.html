@@ -1,0 +1,41 @@
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 100vh; ">
+  <div class="container p-4 bg-light" style="max-width: 600px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.226);">
+    <h2 class="text-center mb-4">Add Product</h2>
+    <form class="forms" #addProduct="ngForm" (ngSubmit)="submit(addProduct.value)">
+      <div class="mb-3">
+        <label for="name" class="form-label">Product Name</label>
+        <input type="text" class="form-control" name="name" placeholder="Enter product name" ngModel>
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Product Description</label>
+        <textarea class="form-control" name="description" rows="3" placeholder="Enter product description" ngModel></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input type="number" class="form-control" name="price" placeholder="Enter product price" ngModel>
+      </div>
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select class="form-select" name="category" ngModel>
+          <option value="" disabled selected>Select a category</option>
+          <option *ngFor="let category of categories" [value]="category.name">{{ category.name }}</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="image" class="form-label">Product Image</label>
+        <input type="file" class="form-control" (change)="onImageSelect($event)">
+      </div>
+
+      <div *ngIf="imageUrl">
+        <p>Image URL: <a [href]="imageUrl" target="_blank">{{ imageUrl }}</a></p>
+        <img [src]="imageUrl" alt="Uploaded Image" width="300">
+      </div>
+      <div class="d-flex justify-content-between mt-4">
+        <button type="submit" class="btn btn-primary flex-grow-1 me-2">Add Product</button>
+        <button type="reset" class="btn btn-secondary flex-grow-1 ms-2">Reset</button>
+      </div>
+
+    </form>
+  </div>
+</div>

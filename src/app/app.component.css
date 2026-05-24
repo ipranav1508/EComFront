@@ -1,0 +1,23 @@
+/* Ensure the full height of the page */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* The main container should take up the full height of the viewport */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Make sure it fills at least the full viewport height */
+}
+
+/* This section will be the content area, which takes the remaining space */
+.content-container {
+  flex-grow: 1; /* The content section grows to take the available space */
+  padding-top: 54px; /* Account for the header height */
+}
+
+/* Footer is automatically pushed to the bottom by the flex layout */
+app-footer {
+  margin-top: auto; /* This will push the footer to the bottom */
+}

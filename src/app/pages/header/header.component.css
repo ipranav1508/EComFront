@@ -1,0 +1,65 @@
+/* Container for the suggestions */
+/* Container for the suggestions */
+.suggestions-list {
+  position: absolute;
+  top: 40px;  /* Adjust based on your input's position */
+  left: 0;
+  width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Individual suggestion item */
+.suggestion-item {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: #e2e2e2 0.6px solid;
+  transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+/* Flexbox for aligning the image and info side by side */
+.suggestion-details {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Image for each product in the suggestion list */
+.suggestion-image {
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+/* The name and category of the suggestion */
+.suggestion-info {
+  display: flex;
+  flex-direction: column; /* Stack name and category vertically */
+}
+
+.suggestion-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.suggestion-category {
+  font-size: 12px;
+  color: #888;
+}
+
+
+/* Hover effect for suggestion item */
+.suggestion-item:hover {
+  background-color: #f0f0f0; /* Change to your desired hover color */
+}

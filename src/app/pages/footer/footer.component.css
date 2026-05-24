@@ -1,0 +1,12 @@
+/* Ensure the footer container takes full height */
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%; /* Ensure the container takes at least 100% of the viewport height */
+}
+
+/* Ensuring the footer is pushed to the bottom */
+footer {
+  margin-top: auto; /* Push the footer down when there's not enough content */
+}

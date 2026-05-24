@@ -1,0 +1,19 @@
+.btn:hover {
+  transform: translateY(-0.5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+
+}
+
+
+.info-btn{
+  background-color:rgb(40, 158, 255);
+  border: none;
+  border-radius: 10px;
+  padding: 4px 15px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.edit-btn{
+  background-color: rgb(44, 46, 46);
+  border: none;
+  color: white;
+}

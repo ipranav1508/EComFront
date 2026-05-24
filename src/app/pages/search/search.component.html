@@ -1,0 +1,55 @@
+<div style="top: 10px; padding-top: 10px">
+  <!-- Show loading spinner or message -->
+  <div *ngIf="isLoading" class="text-center">
+    <p>Loading...</p>
+  </div>
+
+  <!-- Show error message if there's an error -->
+  <div *ngIf="errorMessage" class="text-center">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- Check if searchResult is empty -->
+  <div *ngIf="!isLoading && searchResult.length === 0" class="text-center">
+    <img src="https://cdn.vectorstock.com/i/preview-1x/02/55/no-data-and-data-search-not-found-concept-vector-47040255.jpg" alt="No data found">
+    <p>No such products is available!</p>
+  </div>
+
+  <!-- Display the results if there are any -->
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col" *ngFor="let item of searchResult">
+      <div class="card h-100">
+        <div class="row g-0">
+          <div class="col-md-4 text-center p-3">
+            <a routerLink="/details/{{item.id}}">
+              <img
+                src="{{item.imageurl}}"
+                alt="Product Image"
+                class="img-fluid"
+                style="height: 150px; width: 150px; object-fit: cover; border-right: 1px solid rgba(231, 231, 231, 0.705);"
+              />
+            </a>
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+                <a routerLink="/details/{{item.id}}" style="text-decoration: none;"><h6 class="card-title fw-bold text-dark mb-2">{{item.name}}</h6></a>
+              <p class="card-text text-success fw-bold mb-2">{{item.price | currency:'INR'}}</p>
+              <p class="card-text text-muted mb-2">
+                <span class="me-3">Category: <b>{{item.category}}</b></span>
+              </p>
+              <p class="card-text text-secondary small">{{item.description}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+

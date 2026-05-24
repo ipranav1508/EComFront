@@ -1,0 +1,38 @@
+<div class="container d-flex justify-content-center align-items-center vh-100 overflow-hidden">
+
+  <div *ngIf="!showLogin" class="bg-body-tertiary bg-light rounded p-4 shadow" style="max-width: 400px; width: 100%;">
+    <form class="forms" #sellerSignUp="ngForm" (ngSubmit)="signUp(sellerSignUp.value)">
+      <h4 class="text-center mb-4">Become a Seller!</h4>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" name="name" ngModel placeholder="Enter your name">
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" name="email" ngModel placeholder="Enter your email">
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" ngModel placeholder="Enter your password">
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Enter</button>
+      <p class="text-center pt-3">Already a seller? <a (click)="openLogin()" id="link"><b>Sign-in</b></a></p>
+    </form>
+  </div>
+
+  <div *ngIf="showLogin" class="bg-body-tertiary bg-light rounded p-4 shadow" style="max-width: 400px; width: 100%;">
+    <form class="forms" #sellerLogin="ngForm" (ngSubmit)="logIn(sellerLogin.value)">
+      <h4 class="text-center mb-4">Seller Login</h4>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" name="email" ngModel placeholder="Enter your email">
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" ngModel placeholder="Enter your password">
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+      <p class="text-center pt-3">Don't have account? <a (click)="openSignup()" id="link"><b>Sign-up</b></a></p>
+    </form>
+  </div>
+</div>
