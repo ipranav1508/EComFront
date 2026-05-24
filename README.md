@@ -1,3 +1,5 @@
+# EComFront
+the E-commerce Angular based begineer project that helped me understand basics and structural flow for the code
 # EComApp
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
